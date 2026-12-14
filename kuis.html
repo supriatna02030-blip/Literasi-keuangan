@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Seberapa Sehat Keuanganmu - Melek Duit</title>
+<meta name="description" content="Sepuluh pertanyaan singkat untuk mengetahui kesehatan keuanganmu beserta saran prioritas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+h1{font-size:clamp(28px,6vw,40px);line-height:1.12;margin:18px 0 10px;font-weight:800}
+h2{font-size:clamp(21px,4.5vw,26px);line-height:1.25;margin:0 0 20px;font-weight:800}
+.lead{color:var(--muted);margin:0 0 24px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.meta{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--muted)}
+.bar{height:10px;background:var(--track);border-radius:999px;overflow:hidden;margin:8px 0 22px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .25s}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;min-height:48px;cursor:pointer}
+.opt:hover{border-color:var(--green)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.opt.on{border-color:var(--green);background:var(--soft);font-weight:700}
+.btn{font:inherit;font-weight:700;font-size:16px;border-radius:10px;padding:13px 24px;min-height:48px;cursor:pointer;border:2px solid var(--green)}
+.btn.pri{background:var(--green);color:var(--on-green)}
+.btn.sec{background:transparent;color:var(--green)}
+.nav{display:flex;gap:10px;margin-top:8px}
+.score{background:var(--green);color:var(--on-green);border-radius:16px;padding:24px;margin-bottom:16px}
+.score .k{font-size:14px;font-weight:700;opacity:.9}
+.score .big{font-size:clamp(40px,10vw,56px);font-weight:800;line-height:1.1}
+.score .big small{font-size:.45em;font-weight:700;opacity:.85}
+.score p{margin:6px 0 0;font-size:16px}
+.tip{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;margin-top:10px}
+.tip b{display:block;margin-bottom:2px}
+.tip span{color:var(--muted);font-size:15px}
+h3{font-size:18px;margin:22px 0 4px}
+.note{font-size:13px;color:var(--muted);margin-top:24px}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="logo" href="index.html">Melek Duit</a>
+<nav aria-label="Menu utama"><a href="index.html">Beranda</a><a href="dana-darurat.html">Dana darurat</a><a href="cicilan.html">Cicilan</a><a href="kuis.html" aria-current="page">Kuis</a><a href="budget.html">Artikel</a></nav>
+</header>
+<main>
+<div class="wrap">
+  
+  <h1>Seberapa sehat keuanganmu?</h1>
+  <p class="lead" id="lead">Sepuluh pertanyaan, sekitar dua menit. Jawab sejujurnya, tidak ada yang disimpan.</p>
+  <div id="app"></div>
+  <p class="note">Kuis ini edukasi singkat dan bukan penilaian atau saran keuangan resmi. Kondisi tiap orang berbeda, dan aturan bisa berubah.</p>
+</div>
+</main>
+<footer class="foot"><div><b>Melek Duit</b>Seluruh konten bersifat edukasi dan bukan saran investasi, pajak, atau hukum. Aturan dan regulasi bisa berubah, jadi selalu cek sumber resmi seperti OJK dan DJP sebelum mengambil keputusan.</div></footer>
+<script>
+
+(function(){
+  var Q = [
+    {q:"Seberapa rutin kamu mencatat pengeluaran?", o:["Setiap bulan","Kadang-kadang","Hampir tidak pernah"], tip:["Catat pengeluaran","Coba catat semua pengeluaran selama satu bulan penuh, bisa lewat catatan di HP. Kamu tidak bisa mengatur yang belum kamu lihat."]},
+    {q:"Apakah kamu punya budget bulanan?", o:["Ya, dan aku mengikutinya","Punya, tapi sering meleset","Tidak punya"], tip:["Buat budget sederhana","Mulai dari pola 50/30/20 (kebutuhan, keinginan, tabungan), lalu sesuaikan dengan kondisimu."]},
+    {q:"Dana daruratmu setara berapa bulan pengeluaran?", o:["3 bulan atau lebih","Kurang dari 3 bulan","Belum punya"], tip:["Bangun dana darurat","Mulai dari target satu bulan pengeluaran, lalu naikkan bertahap. Simpan di tempat yang mudah dicairkan."]},
+    {q:"Berapa persen penghasilan yang kamu sisihkan tiap bulan?", o:["20% atau lebih","Sekitar 5 sampai 19%","Hampir tidak ada"], tip:["Sisihkan di awal","Pindahkan tabungan begitu gajian, bukan menunggu sisa di akhir bulan. Mulai dari angka kecil juga tidak apa-apa."]},
+    {q:"Berapa porsi penghasilan yang habis untuk cicilan utang?", o:["Di bawah 30%","30 sampai 50%","Di atas 50%, atau aku tidak tahu"], tip:["Tekan beban cicilan","Cicilan di atas 30% penghasilan terasa berat. Prioritaskan melunasi utang berbunga paling tinggi dan hindari utang baru."]},
+    {q:"Dalam 6 bulan terakhir, seberapa sering kamu telat bayar tagihan atau cicilan?", o:["Tidak pernah","Sekali atau dua kali","Cukup sering"], tip:["Rapikan jadwal bayar","Pakai autodebet atau pengingat di tanggal gajian supaya tidak telat. Denda dan catatan buruk di SLIK merugikan jangka panjang."]},
+    {q:"Bagaimana pengalamanmu dengan pinjol tidak berizin atau judi online?", o:["Tidak pernah terlibat","Pernah, tapi sudah berhenti","Masih terlibat atau terjerat"], tip:["Putus dari pinjol ilegal dan judol","Cek legalitas pemberi pinjaman di situs OJK, dan jangan gali lubang tutup lubang. Kalau sudah terjerat, hubungi layanan konsumen OJK di 157 atau orang yang kamu percaya."]},
+    {q:"Bagaimana perlindungan kesehatanmu (BPJS atau asuransi)?", o:["Aktif dan iuran rutin","Ada, tapi sering menunggak","Belum punya"], tip:["Aktifkan perlindungan kesehatan","Satu kali sakit parah bisa menghabiskan tabungan bertahun-tahun. Pastikan BPJS atau asuransimu aktif."]},
+    {q:"Apakah kamu punya tujuan keuangan dengan nominal dan target waktu?", o:["Punya, dan sudah berjalan","Ada gambaran, belum jelas angkanya","Belum ada"], tip:["Tulis tujuan dengan angka","Contoh: dana nikah Rp50 juta dalam 3 tahun. Tujuan yang jelas membuat kamu tahu harus nabung berapa per bulan."]},
+    {q:"Bagaimana dengan investasi?", o:["Sudah, di produk berizin dan paham risikonya","Belum, tapi sedang belajar","Belum, dan bingung mulai dari mana"], tip:["Belajar investasi dasar","Selesaikan dana darurat dulu, lalu pelajari produk sederhana seperti reksa dana. Jauhi janji untung besar dan cepat."]}
+  ];
+  var app = document.getElementById('app'), lead = document.getElementById('lead');
+  var ans = [], cur = 0;
+
+  function start(){
+    ans = []; cur = 0; lead.style.display = '';
+    app.innerHTML = '<button class="btn pri" id="go">Mulai kuis</button>';
+    document.getElementById('go').onclick = showQ;
+  }
+
+  function showQ(){
+    lead.style.display = 'none';
+    var q = Q[cur], pct = Math.round(cur / Q.length * 100);
+    var h = '<div class="card"><div class="meta"><span>Pertanyaan ' + (cur+1) + ' dari ' + Q.length + '</span><span>' + pct + '%</span></div>' +
+      '<div class="bar" role="img" aria-label="Progres ' + pct + ' persen"><i style="width:' + pct + '%"></i></div>' +
+      '<h2>' + q.q + '</h2>';
+    for (var i = 0; i < q.o.length; i++){
+      h += '<button class="opt' + (ans[cur] === 2 - i ? ' on' : '') + '" data-i="' + i + '">' + q.o[i] + '</button>';
+    }
+    h += '<div class="nav">' + (cur > 0 ? '<button class="btn sec" id="back">Kembali</button>' : '') + '</div></div>';
+    app.innerHTML = h;
+    var opts = app.querySelectorAll('.opt');
+    for (var j = 0; j < opts.length; j++){
+      opts[j].onclick = function(){
+        ans[cur] = 2 - parseInt(this.getAttribute('data-i'), 10);
+        if (cur < Q.length - 1){ cur++; showQ(); } else showResult();
+      };
+    }
+    var b = document.getElementById('back');
+    if (b) b.onclick = function(){ cur--; showQ(); };
+  }
+
+  function showResult(){
+    var total = 0; ans.forEach(function(s){ total += s; });
+    var label, msg;
+    if (total >= 15){ label = 'Sehat'; msg = 'Fondasi keuanganmu kuat. Pertahankan kebiasaan ini dan perhatikan poin di bawah untuk menyempurnakannya.'; }
+    else if (total >= 8){ label = 'Cukup sehat'; msg = 'Kamu sudah di jalur yang benar, tapi masih ada beberapa celah yang perlu ditutup.'; }
+    else { label = 'Perlu perhatian'; msg = 'Tidak apa-apa, semua orang mulai dari sini. Fokus ke satu atau dua langkah dulu, tidak perlu semuanya sekaligus.'; }
+
+    var idx = Q.map(function(_, i){ return i; }).filter(function(i){ return ans[i] < 2; });
+    idx.sort(function(a, b){ return ans[a] - ans[b] || a - b; });
+    idx = idx.slice(0, 3);
+
+    var h = '<div class="score"><div class="k">Skor keuanganmu</div><div class="big">' + total + '<small> / 20</small></div><p><b>' + label + '.</b> ' + msg + '</p></div>';
+    if (idx.length){
+      h += '<h3>Prioritas untukmu</h3>';
+      idx.forEach(function(i){ h += '<div class="tip"><b>' + Q[i].tip[0] + '</b><span>' + Q[i].tip[1] + '</span></div>'; });
+    } else {
+      h += '<div class="tip"><b>Semua area sudah kuat</b><span>Tidak ada saran prioritas. Tinjau ulang kondisi keuanganmu setiap beberapa bulan.</span></div>';
+    }
+    h += '<div class="nav" style="margin-top:20px"><button class="btn pri" id="again">Ulangi kuis</button></div>';
+    app.innerHTML = h;
+    document.getElementById('again').onclick = start;
+    window.scrollTo(0, 0);
+  }
+
+  start();
+})();
+
+</script>
+</body>
+</html>
