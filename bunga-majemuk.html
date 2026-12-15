@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kalkulator Bunga Majemuk - Melek Duit</title>
+<meta name="description" content="Hitung berapa uangmu bertumbuh dengan bunga majemuk: isi uang awal, setoran bulanan, perkiraan bunga, dan lama menabung.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+h1{font-size:clamp(28px,6vw,40px);line-height:1.12;margin:18px 0 10px;font-weight:800}
+.lead{color:var(--muted);margin:0 0 28px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.hint{color:var(--muted);font-size:13px;margin-top:4px}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.money span{padding:0 12px;font-weight:700;color:var(--muted)}
+.money span.end{padding:0 12px}
+.money input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:13px 12px 13px 0;outline:none}
+.money.pl input{padding-left:12px}
+.money:focus-within,select:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--soft)}
+select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:13px 12px;min-height:48px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.result{margin-top:20px;background:var(--green);color:var(--on-green);border-radius:16px;padding:24px}
+.result .k{font-size:14px;font-weight:700;opacity:.9}
+.result .big{font-size:clamp(28px,7vw,40px);font-weight:800;line-height:1.15;margin:4px 0 6px}
+.result p{margin:0;font-size:15px}
+.empty{margin-top:20px;border:1.5px dashed var(--line);border-radius:16px;padding:22px;color:var(--muted);text-align:center}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mini .k{font-size:13px;color:var(--muted);font-weight:700}
+.mini .v{font-size:20px;font-weight:800;margin-top:2px}
+.warn{margin-top:16px;background:var(--warn-bg);color:var(--warn-ink);border-radius:14px;padding:16px;font-size:15px}
+.note{font-size:13px;color:var(--muted);margin-top:24px}
+.note b{color:var(--ink)}
+.tbl{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:13px}
+tr:last-child td{border-bottom:0}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="logo" href="index.html">Melek Duit</a>
+<nav aria-label="Menu utama"><a href="index.html">Beranda</a><a href="dana-darurat.html">Dana darurat</a><a href="cicilan.html">Cicilan</a><a href="kuis.html">Kuis</a><a href="budget.html">Artikel</a></nav>
+</header>
+<main>
+<div class="wrap">
+  <h1>Kalkulator bunga majemuk</h1>
+  <p class="lead">Lihat berapa uangmu bisa bertumbuh kalau ditabung rutin dan bunganya ikut "beranak". Makin lama waktunya, makin besar bedanya.</p>
+  <section class="card" aria-label="Form kalkulator">
+    <div class="two">
+      <div class="field">
+        <label for="p0">Uang awal</label>
+        <div class="money"><span>Rp</span><input id="p0" inputmode="numeric" autocomplete="off" placeholder="1.000.000"></div>
+      </div>
+      <div class="field">
+        <label for="dep">Setoran per bulan</label>
+        <div class="money"><span>Rp</span><input id="dep" inputmode="numeric" autocomplete="off" placeholder="500.000"></div>
+      </div>
+    </div>
+    <div class="two">
+      <div class="field" style="margin-bottom:0">
+        <label for="rate">Perkiraan bunga per tahun</label>
+        <div class="money pl"><input id="rate" inputmode="decimal" autocomplete="off" placeholder="6"><span class="end">%</span></div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="yr">Lama menabung</label>
+        <div class="money pl"><input id="yr" inputmode="numeric" autocomplete="off" placeholder="10"><span class="end">tahun</span></div>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:12px">Bunga dihitung per bulan dan setoran dimasukkan di akhir tiap bulan. Maksimal 50 tahun.</div>
+  </section>
+  <div id="out" aria-live="polite"><div class="empty">Isi setoran bulanan dan lama menabung untuk melihat hasilnya.</div></div>
+  <p class="note"><b>Catatan:</b> ini simulasi dengan bunga tetap. Hasil investasi sungguhan naik turun dan tidak dijamin, jadi anggap angka ini gambaran, bukan janji. Inflasi dan pajak juga belum dihitung. Konten ini edukasi dan bukan saran investasi. Baca juga <a href="cicilan.html">kalkulator cicilan</a>, karena bunga majemuk bekerja ke dua arah.</p>
+</div>
+</main>
+<footer class="foot"><div><b>Melek Duit</b>Seluruh konten bersifat edukasi dan bukan saran investasi, pajak, atau hukum. Aturan dan regulasi bisa berubah, jadi selalu cek sumber resmi seperti OJK dan DJP sebelum mengambil keputusan.</div></footer>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var rp=function(n){return 'Rp '+Math.round(n).toLocaleString('id-ID')};
+  var num=function(s){return parseInt(String(s).replace(/\D/g,''),10)||0};
+  var dec=function(s){return parseFloat(String(s).replace(',','.'))||0};
+  function sim(p0,dep,r,years){
+    var i=r/100/12,bal=p0,rows=[];
+    for(var y=1;y<=years;y++){
+      for(var m=0;m<12;m++){bal=bal*(1+i)+dep;}
+      rows.push({y:y,bal:bal,paid:p0+dep*12*y});
+    }
+    return rows;
+  }
+  function render(){
+    var p0=num($('p0').value),dep=num($('dep').value),r=dec($('rate').value),yr=Math.min(50,num($('yr').value));
+    var out=$('out');
+    if(!yr||(!p0&&!dep)){out.innerHTML='<div class="empty">Isi setoran bulanan dan lama menabung untuk melihat hasilnya.</div>';return;}
+    var rows=sim(p0,dep,r,yr),last=rows[rows.length-1];
+    var gain=last.bal-last.paid;
+    var h='<div class="result"><div class="k">Perkiraan nilai akhir setelah '+yr+' tahun</div><div class="big">'+rp(last.bal)+'</div>'+
+      '<p>Dari modal yang kamu setor '+rp(last.paid)+', ada tambahan hasil bunga '+rp(gain)+'.</p></div>';
+    h+='<div class="row"><div class="mini"><div class="k">Total setoran</div><div class="v">'+rp(last.paid)+'</div></div>'+
+       '<div class="mini"><div class="k">Hasil bunga</div><div class="v">'+rp(gain)+'</div></div></div>';
+    if(yr>5){
+      var late=sim(p0,dep,r,yr-5),lb=late[late.length-1].bal;
+      h+='<div class="warn">Kalau kamu menunda mulai 5 tahun (menabung hanya '+(yr-5)+' tahun), nilai akhirnya sekitar <b>'+rp(lb)+'</b>. Selisihnya <b>'+rp(last.bal-lb)+'</b>. Itu harga dari menunda.</div>';
+    }
+    h+='<div class="tbl"><table><thead><tr><th>Tahun</th><th>Total setoran</th><th>Nilai</th></tr></thead><tbody>';
+    for(var k=0;k<rows.length;k++){h+='<tr><td>'+rows[k].y+'</td><td>'+rp(rows[k].paid)+'</td><td>'+rp(rows[k].bal)+'</td></tr>';}
+    h+='</tbody></table></div>';
+    out.innerHTML=h;
+  }
+  ['p0','dep'].forEach(function(id){$(id).addEventListener('input',function(){var n=num(this.value);this.value=n?n.toLocaleString('id-ID'):'';render();});});
+  ['rate','yr'].forEach(function(id){$(id).addEventListener('input',render);});
+})();
+</script>
+</body>
+</html>
